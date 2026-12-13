@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design token — nilai dalam format kanal RGB agar mendukung modifier opacity Tailwind. Lihat docs/DESIGN_TOKENS.md */
+:root {
+  /* Palet diturunkan dari Logo Kota Pontianak (kuning, biru, hijau, merah) dan foto Kantor Terpadu
+     (langit biru, strip cyan, rimbun hijau, papan hitam berhuruf emas). Lihat docs/DESIGN_TOKENS.md */
+  --background: 232 241 249;       /* #E8F1F9 (warna dasar di bawah foto) */
+  --foreground: 15 26 38;          /* #0F1A26 (hitam papan nama) */
+  --card: 255 255 255;
+  --card-foreground: 15 26 38;
+  --muted: 238 243 248;            /* #EEF3F8 */
+  --muted-foreground: 71 90 110;   /* #475A6E */
+  --border: 211 223 234;           /* #D3DFEA */
+  --input: 191 206 220;            /* #BFCEDC */
+  --ring: 10 107 173;
+
+  --primary: 10 107 173;           /* #0A6BAD biru langit logo/foto (kontras putih 5,65:1) */
+  --primary-hover: 8 90 145;       /* #085A91 */
+  --primary-soft: 227 241 251;     /* #E3F1FB */
+  --primary-foreground: 255 255 255;
+  --secondary: 58 122 28;          /* #3A7A1C hijau rimbun (5,28:1) */
+  --secondary-soft: 231 244 216;   /* #E7F4D8 */
+  --secondary-foreground: 255 255 255;
+  --accent: 255 242 0;             /* #FFF200 kuning logo (hanya dengan teks gelap) */
+  --accent-soft: 255 249 196;
+  --accent-foreground: 15 26 38;
+  --success: 46 125 50;            /* #2E7D32 */
+  --success-soft: 220 252 231;
+  --success-foreground: 255 255 255;
+  --warning: 154 91 0;             /* #9A5B00 emas tua (5,43:1) */
+  --warning-soft: 255 244 204;
+  --warning-foreground: 255 255 255;
+  --danger: 200 16 46;             /* #C8102E merah logo/bendera (5,88:1) */
+  --danger-soft: 253 228 232;
+  --danger-foreground: 255 255 255;
+  --info: 14 116 144;              /* #0E7490 cyan strip gedung (5,36:1) */
+  --info-soft: 224 247 250;
+  --info-foreground: 255 255 255;
+
+  --sidebar: 15 26 38;             /* #0F1A26 */
+  --sidebar-foreground: 226 236 246;
+  --sidebar-muted: 148 170 192;    /* #94AAC0 (7,6:1 di atas sidebar) */
+
+  --neutral-50: 243 247 251;
+  --neutral-100: 234 240 246;
+  --neutral-200: 217 227 237;
+  --neutral-300: 192 206 219;
+  --neutral-400: 143 163 183;
+  --neutral-500: 91 110 130;
+  --neutral-600: 71 90 110;
+  --neutral-700: 51 70 90;
+  --neutral-800: 30 46 64;
+  --neutral-900: 15 26 38;
+
+  --chart-1: 10 107 173;
+  --chart-2: 58 122 28;
+  --chart-3: 217 154 0;
+  --chart-4: 0 160 233;
+  --chart-5: 30 58 95;
+  --chart-6: 200 16 46;
+
+  --sidebar-width: 16rem;
+  --sidebar-width-collapsed: 4.5rem;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply font-sans text-foreground antialiased; background: rgb(var(--background)); }
+
+  /* Foto Kantor Terpadu sebagai latar seluruh website. Lapisan tipis menjaga keterbacaan; konten berada di atas kartu putih. */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgb(232 241 249 / 0.4), rgb(232 241 249 / 0.68)), url("/bg-kantor.webp") center / cover no-repeat;
+  }
+  @media (max-width: 768px) {
+    body::before { background-image: linear-gradient(180deg, rgb(232 241 249 / 0.4), rgb(232 241 249 / 0.68)), url("/bg-kantor-sm.webp"); }
+  }
+  /* Halaman login: foto lebih jelas dengan lapisan gelap tipis di bagian bawah. */
+  body:has([data-bg="photo"])::before {
+    background-image: linear-gradient(180deg, rgb(15 26 38 / 0.08), rgb(15 26 38 / 0.5)), url("/bg-kantor.webp");
+  }
+  @media (max-width: 768px) {
+    body:has([data-bg="photo"])::before { background-image: linear-gradient(180deg, rgb(15 26 38 / 0.08), rgb(15 26 38 / 0.5)), url("/bg-kantor-sm.webp"); }
+  }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Cetak A4 */
+@page { size: A4; margin: 15mm; }
+@media print {
+  body { background: #fff; }
+  body::before { display: none !important; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; border: 0 !important; }
+}

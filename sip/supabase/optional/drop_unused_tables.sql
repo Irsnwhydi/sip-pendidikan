@@ -1,0 +1,11 @@
+-- OPSIONAL - JANGAN dijalankan kecuali Anda yakin.
+-- Fitur Perencanaan (Program, Anggaran, Monitoring), Notifikasi, dan Aktivitas sudah dihapus dari aplikasi.
+-- Tabel di bawah tidak lagi dipakai, tetapi dibiarkan agar data lama tidak hilang.
+-- Menjalankan skrip ini MENGHAPUS PERMANEN seluruh isi tabel tersebut.
+-- Pendataan sekolah, data sekolah, dan pengaturan TIDAK terpengaruh.
+--
+-- drop table if exists public.monitoring_records;
+-- drop table if exists public.budgets;
+-- drop table if exists public.programs;
+-- drop table if exists public.notifications;
+-- drop table if exists public.activity_logs;
